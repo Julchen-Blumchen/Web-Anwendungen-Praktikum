@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Buche jetzt deine Tickets für dein Event bei EventHub.">
+
+    <title>Buchung – EventHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="site-wrapper">
+
+        <header class="site-header">
+
+            <a class="logo"
+               href="index.html"
+               aria-label="EventHub – Startseite">
+
+                <svg class="logo-icon"
+                     viewBox="0 0 32 24"
+                     fill="none"
+                     aria-hidden="true">
+
+                    <g transform="rotate(-18 16 12)">
+                        <path d="M3 5h26v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z"/>
+                        <path d="M21 6v3m0 2v2m0 2v3"/>
+                    </g>
+                </svg>
+
+                <span>EventHub</span>
+            </a>
+
+        </header>
+
+
+        <main id="inhalt" class="event-detail buchung-main">
+
+            <a href="event.html" class="detail-zurueck">
+                ← Zurück
+            </a>
+
+            <h1 class="buchung-titel">Ticket buchen</h1>
+
+            <!-- Event -->
+            <img
+                id="buchung-bild"
+                class="detail-bild"
+                src="images/Eventbild_1.png"
+                alt="Rockband auf einer Bühne"
+            >
+
+            <h2 id="buchung-name" class="buchung-eventname">Rock Night</h2>
+
+            <section class="detail-infos"
+                     aria-label="Eventinformationen">
+
+                <!-- Datum -->
+                <p>
+                    <svg class="detail-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M7 3v4M17 3v4M3 10h18"/>
+                        <path d="M7 14h2M12 14h2M7 18h2M12 18h2"/>
+                    </svg>
+
+                    <time id="buchung-datum" datetime="2027-04-17">
+                        17. April 2027
+                    </time>
+                </p>
+
+                <!-- Veranstaltungsort -->
+                <p>
+                    <svg class="detail-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         aria-hidden="true">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+
+                    <span id="buchung-ort">
+                        Stuttgart
+                    </span>
+                </p>
+
+                <!-- Ticketpreis -->
+                <p>
+                    <svg class="detail-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         aria-hidden="true">
+                        <path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z"/>
+                        <path d="M15 6v3m0 2v2m0 2v3"/>
+                    </svg>
+
+                    <span id="buchung-preis">
+                        59,90 € pro Ticket (inkl. 19 % MwSt.)
+                    </span>
+                </p>
+
+            </section>
+
+
+            <!-- Buchungsformular -->
+            <section class="buchung-formular-container">
+
+                <h2 class="sr-only">Ticket buchen</h2>
+
+                <!--
+                    action: leitet im Prototyp zur Bestätigungsseite weiter.
+                    Später per JS/Node ersetzen (fetch POST an die API).
+
+                    data-einzelpreis: Preis pro Ticket in Euro (brutto, mit Punkt als Dezimaltrenner)
+                    data-mwst-satz:   MwSt.-Satz in Prozent
+                    data-event-id:    ID des Events (später aus der Datenbank)
+                    -->
+                <form id="buchung-formular"
+                      class="buchung-formular"
+                      action="bestaetigung.html"
+                      method="get"
+                      data-event-id="1"
+                      data-einzelpreis="59.90"
+                      data-mwst-satz="19">
+
+                    <!-- Anzahl Tickets -->
+                    <div class="buchung-feld">
+                        <label for="anzahl-tickets">Anzahl Tickets</label>
+                        <select id="anzahl-tickets" name="anzahl" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                        <span id="plaetze-anzahl" class="buchung-hinweis">Noch 128 Plätze verfügbar</span>
+                    </div>
+
+                    <!-- Benutzerinfos -->
+                    <div class="buchung-feld">
+                        <label for="vorname">Vorname</label>
+                        <input type="text" id="vorname" name="vorname" required
+                               minlength="2" autocomplete="given-name"
+                               pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' ’\-]+"
+                               aria-describedby="vorname-fehler">
+                        <span id="vorname-fehler" class="buchung-fehler" role="alert">
+                            Bitte gib einen gültigen Vornamen ein (mind. 2 Buchstaben, keine Ziffern).
+                        </span>
+                    </div>
+
+                    <div class="buchung-feld">
+                        <label for="nachname">Nachname</label>
+                        <input type="text" id="nachname" name="nachname" required
+                               minlength="2" autocomplete="family-name"
+                               pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' ’\-]+"
+                               aria-describedby="nachname-fehler">
+                        <span id="nachname-fehler" class="buchung-fehler" role="alert">
+                            Bitte gib einen gültigen Nachnamen ein (mind. 2 Buchstaben, keine Ziffern).
+                        </span>
+                    </div>
+
+                    <div class="buchung-feld">
+                        <label for="e-mail">E-Mail-Adresse</label>
+                        <input type="email" id="e-mail" name="e-mail" required
+                               autocomplete="email"
+                               pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"
+                               aria-describedby="e-mail-fehler">
+                        <span id="e-mail-fehler" class="buchung-fehler" role="alert">
+                            Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.
+                        </span>
+                    </div>
+
+                    <!-- Zahlungsmethode -->
+                    <fieldset class="buchung-zahlung">
+                        <legend>Zahlungsmethode</legend>
+
+                        <label class="buchung-option">
+                            <input type="radio" name="zahlungsmethode" value="PayPal" checked> PayPal
+                        </label>
+
+                        <label class="buchung-option">
+                            <input type="radio" name="zahlungsmethode" value="Kreditkarte"> Kreditkarte
+                        </label>
+
+                        <label class="buchung-option">
+                            <input type="radio" name="zahlungsmethode" value="Überweisung"> Überweisung
+                        </label>
+                    </fieldset>
+
+                    <!-- Angaben zur gewählten Zahlungsmethode -->
+                    <div class="buchung-zahlungsdetails">
+
+                        <!-- PayPal -->
+                        <div id="zahlung-paypal" class="zahlung-panel">
+                            <p>Du wirst nach dem Klick auf "Buchung bestätigen" zu PayPal weitergeleitet, um die Zahlung abzuschließen.</p>
+                        </div>
+
+                        <!--
+                            Kreditkarte
+                            Die Felder sind required, aber zunächst disabled (PayPal ist Standard).
+                            buchung.js schaltet sie nur bei gewählter Kreditkarte frei.
+                            Bewusst ohne name-Attribut: Kartendaten dürfen nie in der URL landen
+                            und werden später gar nicht mit dem Formular abgeschickt.
+                        -->
+                        <div id="zahlung-kreditkarte" class="zahlung-panel">
+                            <div class="zahlung-felder">
+
+                                <div class="buchung-feld zahlung-voll">
+                                    <label for="kk-inhaber">Karteninhaber</label>
+                                    <input type="text" id="kk-inhaber" required disabled
+                                           minlength="2" autocomplete="cc-name"
+                                           pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' ’\-]+"
+                                           aria-describedby="kk-inhaber-fehler">
+                                    <span id="kk-inhaber-fehler" class="buchung-fehler" role="alert">
+                                        Bitte gib den Namen des Karteninhabers ein (mind. 2 Buchstaben).
+                                    </span>
+                                </div>
+
+                                <div class="buchung-feld zahlung-voll">
+                                    <label for="kk-nummer">Kartennummer</label>
+                                    <input type="text" id="kk-nummer" required disabled
+                                           inputmode="numeric" autocomplete="cc-number"
+                                           placeholder="1234 5678 9012 3456"
+                                           pattern="(?:\d ?){12,18}\d"
+                                           aria-describedby="kk-nummer-fehler">
+                                    <span id="kk-nummer-fehler" class="buchung-fehler" role="alert">
+                                        Bitte gib eine gültige Kartennummer ein (13 bis 19 Ziffern).
+                                    </span>
+                                </div>
+
+                                <div class="buchung-feld">
+                                    <label for="kk-gueltig">Gültig bis</label>
+                                    <input type="text" id="kk-gueltig" required disabled
+                                           autocomplete="cc-exp" placeholder="MM/JJ"
+                                           pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                                           aria-describedby="kk-gueltig-fehler">
+                                    <span id="kk-gueltig-fehler" class="buchung-fehler" role="alert">
+                                        Bitte gib das Ablaufdatum im Format MM/JJ ein.
+                                    </span>
+                                </div>
+
+                                <div class="buchung-feld">
+                                    <label for="kk-cvc">Prüfnummer (CVC)</label>
+                                    <input type="text" id="kk-cvc" required disabled
+                                           inputmode="numeric" autocomplete="cc-csc"
+                                           maxlength="4" placeholder="123"
+                                           pattern="[0-9]{3,4}"
+                                           aria-describedby="kk-cvc-fehler">
+                                    <span id="kk-cvc-fehler" class="buchung-fehler" role="alert">
+                                        Bitte gib die 3- oder 4-stellige Prüfnummer ein.
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Überweisung -->
+                        <div id="zahlung-ueberweisung" class="zahlung-panel">
+                            <p>Du bekommst nach dem Klick auf "Buchung bestätigen" eine E-Mail mit den Überweisungsinformationen.</p>
+                            <dl class="zahlung-bank">
+                                <dt>Empfänger</dt>
+                                <dd>EventHub GmbH</dd>
+                                <dt>IBAN</dt>
+                                <dd>DE89 3704 0044 0532 0130 00</dd>
+                                <dt>BIC</dt>
+                                <dd>COBADEFFXXX</dd>
+                                <dt>Verwendungszweck</dt>
+                                <dd>Deine Buchungsnummer (siehst du nach der Buchung)</dd>
+                            </dl>
+                        </div>
+
+                    </div>
+
+                    <!-- Gesamtbetrag -->
+                    <div class="buchung-gesamt">
+                        <p>Gesamtbetrag (brutto)
+                            <strong id="gesamtbetrag">59,90 €</strong>
+                        </p>
+                        <p class="buchung-mwst">inkl. 19 % MwSt.
+                            <span id="mwst-betrag">9,56 €</span>
+                        </p>
+                    </div>
+
+                    <!-- AGB und Datenschutz -->
+                    <div class="buchung-agb">
+                        <label class="buchung-option">
+                            <input type="checkbox" id="agb" name="agb" required
+                                   aria-describedby="agb-fehler">
+                            <span>Ich habe die
+                                <a href="agb.html" target="_blank" rel="noopener">AGB</a>
+                                gelesen und akzeptiere sie.</span>
+                        </label>
+                        <span id="agb-fehler" class="buchung-fehler" role="alert">
+                            Bitte akzeptiere die AGB, um deine Buchung abzuschließen.
+                        </span>
+                        <p class="buchung-hinweis">
+                            Informationen zur Verarbeitung deiner Daten findest du in unserer
+                            <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+                        </p>
+                    </div>
+
+                    <!-- Button zur Buchung -->
+                    <button type="submit" class="detail-button">
+                        Buchung bestätigen →
+                    </button>
+
+                </form>
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER: wie auf der Startseite -->
+        <footer class="site-footer">
+
+            <p>© 2026 EventHub</p>
+
+            <nav class="navigation"
+                 aria-label="Fußnavigation">
+
+                <a href="impressum.html">Impressum</a>
+                <a href="kontakt.html">Kontakt</a>
+                <a href="agb.html">AGB</a>
+                <a href="datenschutz.html">Datenschutz</a>
+
+            </nav>
+
+        </footer>
+
+    </div>
+
+    <script src="js/buchung.js"></script>
+
+</body>
+</html>

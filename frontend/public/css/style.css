@@ -1,0 +1,1256 @@
+/* Grundeinstellungen */
+
+:root {
+  --orange: #ed7138;
+  --orange-hover: #d65a24;
+  --text: #252525;
+  --muted: #686868;
+  --background: #f6ecdc;
+  --surface: #fffdfa;
+  --border: #eee7df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* Hilfen für Tastaturbedienung und Screenreader */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: white;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Seitenrahmen */
+
+.site-wrapper {
+  width: min(1100px, calc(100% - 48px));
+  margin: 32px auto;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgb(70 45 20 / 5%);
+}
+
+/* Kopfbereich und Navigation */
+
+.site-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 48px 40px 40px;
+}
+
+.header-navigation {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 30px;
+}
+
+.header-navigation a {
+  white-space: nowrap;
+  color: var(--text, #20242a);
+  text-decoration: none;
+}
+
+.header-navigation a:hover {
+  color: #a7471e;
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  width: 34px;
+  height: 28px;
+  color: var(--orange);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.navigation a {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.navigation a:hover {
+  color: var(--orange-hover);
+}
+
+/* Titelbild mit Text */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 360px;
+  padding: 48px;
+  overflow: hidden;
+  color: white;
+  background: #2c1c13;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+/* Dunkler Verlauf verbessert die Lesbarkeit auf dem Bild. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 76%),
+    rgb(0 0 0 / 28%)
+  );
+}
+
+.hero-content {
+  width: 100%;
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  margin: 0 0 26px;
+  font-size: 16px;
+}
+
+/* Bundeslandauswahl */
+
+.region-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  padding: 0 16px;
+  background: white;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+}
+
+.location-icon,
+.chevron-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.location-icon {
+  color: var(--orange);
+}
+
+.chevron-icon {
+  position: absolute;
+  right: 14px;
+  color: #777;
+  pointer-events: none;
+}
+
+.region-filter select {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 28px 12px 0;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #353535;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Eventkacheln */
+
+.events {
+  padding: 32px;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgb(0 0 0 / 7%);
+}
+
+.event-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.event-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+}
+
+.event-date {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.event-card h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.event-city {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.event-price {
+  margin: auto 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.details-button {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 5px;
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 180ms ease;
+}
+
+.details-button:hover {
+  background: var(--orange-hover);
+}
+
+.empty-message {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Fußbereich */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-footer .navigation a {
+  font-size: 12px;
+}
+
+/* Kleinere Bildschirme */
+
+@media (max-width: 800px) {
+  .site-header,
+  .site-footer {
+    padding: 20px 24px;
+  }
+
+  .navigation {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 36px 28px;
+  }
+
+  .hero p {
+    max-width: 380px;
+    font-size: 14px;
+  }
+
+  .events {
+    padding: 24px;
+  }
+
+  .event-grid {
+    gap: 16px;
+  }
+
+  .event-content {
+    padding: 14px;
+  }
+
+  .event-card h2 {
+    font-size: 18px;
+  }
+}
+
+/* Smartphone: Kacheln untereinander */
+
+@media (max-width: 650px) {
+  .site-wrapper {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+  }
+
+  .site-header,
+  .site-footer {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .navigation {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .navigation a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 330px;
+    padding: 32px 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 7.5vw, 42px);
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .events {
+    padding: 24px 18px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .event-content {
+    padding: 18px;
+  }
+
+  .event-card h2 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .details-button {
+    transition: none;
+  }
+}
+
+
+/* ===================================== */
+/* EVENTDETAILSEITE                      */
+/* ===================================== */
+
+/* Hauptinhalt */
+.event-detail {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+/* Zurück zur Übersicht */
+.detail-zurueck {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.detail-zurueck:hover {
+    color: var(--orange);
+}
+
+/* Eventbild */
+.detail-bild {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Eventname */
+.event-detail h1 {
+    margin: 24px 0 20px;
+    color: var(--text);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+/* Eventinformationen */
+.detail-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-infos p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* Orangefarbene Icons */
+.detail-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    color: var(--orange);
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Eventbeschreibung */
+.detail-beschreibung {
+    margin-top: 30px;
+    margin-bottom: 32px;
+}
+
+.detail-beschreibung p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Ticket buchen */
+.detail-button {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+
+    background-color: var(--orange);
+    border-radius: 5px;
+
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: background-color 180ms ease;
+}
+
+.detail-button:hover {
+    background-color: var(--orange-hover);
+}
+
+/* Kleine Bildschirme */
+@media (max-width: 650px) {
+
+    .event-detail {
+        padding: 24px 18px 36px;
+    }
+
+    .detail-bild {
+        aspect-ratio: 4 / 3;
+    }
+
+    .event-detail h1 {
+        margin-top: 20px;
+        font-size: 28px;
+    }
+
+    .detail-infos p {
+        font-size: 14px;
+    }
+
+    .detail-beschreibung p {
+        font-size: 14px;
+    }
+
+    .detail-button {
+        font-size: 14px;
+    }
+}
+
+/* Weniger Animationen bei entsprechender Systemeinstellung */
+@media (prefers-reduced-motion: reduce) {
+    .detail-button {
+        transition: none;
+    }
+}
+
+
+/* ================================================ BUCHUNGSSEITE ================================================== */
+
+/* ---------- Event-Kurzinfo: Bild links, Text rechts ---------- */
+
+.buchung-main {
+  display: grid;
+  grid-template-columns: 280px 1fr;   /* Breite der Bildspalte */
+  column-gap: 28px;
+  align-content: start;
+}
+
+/* Standard: alles geht über die volle Breite */
+.buchung-main > * {
+  grid-column: 1 / -1;
+}
+
+.buchung-main > .detail-zurueck {
+  grid-row: 1;
+  justify-self: start;
+}
+
+.buchung-main > .buchung-titel {
+  grid-row: 2;
+  margin: 0 0 24px;
+}
+
+/* Bild: linke Spalte, geht über zwei Zeilen */
+.buchung-main .detail-bild {
+  grid-column: 1;
+  grid-row: 3 / span 2;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* Name und Infos: rechte Spalte, neben dem Bild */
+.buchung-main > .buchung-eventname {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.buchung-main .detail-infos {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: start;
+}
+
+
+/* ---------- Formular ---------- */
+
+.buchung-formular-container {
+  margin-top: 24px;
+  padding: 24px;
+  background: #fbf6ef;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.buchung-formular {
+  --fehler: #c0392b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.buchung-formular > * {
+  grid-column: 1 / -1;
+}
+
+.buchung-feld:has(#vorname),
+.buchung-feld:has(#nachname) {
+  grid-column: auto;
+}
+
+.buchung-feld {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.buchung-feld label {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.buchung-feld input {
+  flex: 1 1 100%;
+}
+
+.buchung-feld input, .buchung-feld select {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #ddd3c7;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.buchung-feld select {
+  min-width: 8rem;
+}
+
+.buchung-feld input:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.buchung-hinweis {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ---------- Fehlermeldungen ---------- */
+/* Die Meldung steht immer im HTML, ist aber erst sichtbar, wenn das Feld nach einer Eingabe ungültig ist
+   (:user-invalid). Später kann JS den Text der Meldung ändern oder die Klasse .ist-ungueltig setzen. */
+
+.buchung-fehler {
+  display: none;
+  flex-basis: 100%;
+  color: var(--fehler);
+  font-size: 13px;
+}
+
+.buchung-feld:has(:user-invalid) .buchung-fehler,
+.buchung-agb:has(:user-invalid) .buchung-fehler,
+.buchung-feld.ist-ungueltig .buchung-fehler {
+  display: block;
+}
+
+.buchung-feld input:user-invalid,
+.buchung-feld.ist-ungueltig input {
+  border-color: var(--fehler);
+}
+
+.buchung-feld input:user-invalid:focus-visible {
+  outline-color: var(--fehler);
+}
+
+
+/* ---------- Zahlungsmethode ---------- */
+
+.buchung-zahlung {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.buchung-zahlung legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.buchung-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.buchung-option input {
+  accent-color: var(--orange);
+}
+
+/* Angaben zur Zahlungsmethode: nur das Feld der gewählten Art ist sichtbar */
+.zahlung-panel {
+  display: none;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.zahlung-panel p {
+  margin: 0 0 12px;
+}
+
+.zahlung-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.buchung-formular:has(input[name="zahlungsmethode"][value="PayPal"]:checked) #zahlung-paypal,
+.buchung-formular:has(input[name="zahlungsmethode"][value="Kreditkarte"]:checked) #zahlung-kreditkarte,
+.buchung-formular:has(input[name="zahlungsmethode"][value="Überweisung"]:checked) #zahlung-ueberweisung {
+  display: block;
+}
+
+.zahlung-felder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.zahlung-voll {
+  grid-column: 1 / -1;
+}
+
+.zahlung-bank {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+}
+
+.zahlung-bank dt {
+  color: var(--muted);
+}
+
+.zahlung-bank dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+
+/* ---------- Gesamtbetrag, AGB, Button ---------- */
+
+.buchung-gesamt {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.buchung-gesamt p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  font-weight: 700;
+}
+
+.buchung-gesamt strong {
+  font-size: 24px;
+}
+
+/* MwSt.-Zeile: kleiner und grau unter dem Gesamtbetrag */
+.buchung-gesamt .buchung-mwst {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* AGB-Checkbox und Datenschutzhinweis */
+.buchung-agb .buchung-option {
+  align-items: flex-start;
+}
+
+.buchung-agb .buchung-option input {
+  margin-top: 3px;
+}
+
+.buchung-agb a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.buchung-agb .buchung-fehler {
+  margin-top: 4px;
+}
+
+.buchung-agb .buchung-hinweis {
+  margin: 8px 0 0;
+}
+
+.buchung-formular .detail-button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+/* ---------- Ansicht kleine Bildschirme ---------- */
+@media (max-width: 650px) {
+
+  /* Eine Spalte: Bild oben, darunter Name und Infos */
+  .buchung-main {
+    grid-template-columns: 1fr;
+  }
+
+  .buchung-main > .detail-zurueck,
+  .buchung-main > .buchung-titel,
+  .buchung-main .detail-bild,
+  .buchung-main > .buchung-eventname,
+  .buchung-main .detail-infos {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .buchung-main .detail-bild {
+    aspect-ratio: 16 / 9;
+  }
+
+  .buchung-main > .buchung-eventname {
+    margin: 16px 0 12px;
+    font-size: 22px;
+  }
+
+  .buchung-formular {
+    grid-template-columns: 1fr;   /* Felder untereinander */
+  }
+
+  .buchung-formular-container {
+    padding: 16px;
+  }
+
+  .zahlung-felder {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================================================ BESTÄTIGUNGSSEITE ================================================== */
+
+.bestaetigung-bereich {
+  --gruen: #3aa65b;
+  --gruen-hell: #e7f4ea;
+  margin-top: 16px;
+}
+
+/* Grüner Bereich */
+.bestaetigung-bereich h2,
+.bestaetigung-bereich h2 + p {
+  margin: 0;
+  padding-inline: 16px;
+  background: var(--gruen-hell);
+  text-align: center;
+}
+
+.bestaetigung-bereich h2 {
+  padding-top: 32px;
+  padding-bottom: 4px;
+  border-radius: 8px 8px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.bestaetigung-bereich h2 + p {
+  padding-bottom: 32px;
+  border-radius: 0 0 8px 8px;
+  color: var(--muted);
+}
+
+/* Grüner Kreis mit Häkchen */
+.bestaetigung-bereich h2::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: var(--gruen);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: 0;
+}
+
+.bestaetigung-bereich h3 {
+  margin: 28px 0 8px;
+  font-size: 16px;
+}
+
+.bestaetigung-tabelle {
+  width: 100%;
+  margin-bottom: 24px;
+  border-collapse: collapse;
+}
+
+.bestaetigung-tabelle th,
+.bestaetigung-tabelle td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.bestaetigung-tabelle th {
+  width: 50%;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bestaetigung-tabelle td {
+  font-weight: 700;
+}
+
+.bestaetigung-hinweis {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ================================================ KONTAKTFORMULAR ================================================== */
+
+.kontakt-main > h1 {
+  margin-top: 0;
+}
+ 
+.kontakt-intro {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+ 
+.kontakt-formular {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+.kontakt-feld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ 
+.kontakt-feld label {
+  color: var(--muted);
+  font-size: 14px;
+}
+ 
+.kontakt-feld input,
+.kontakt-feld select,
+.kontakt-feld textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #ddd3c7;
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+ 
+.kontakt-feld textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+ 
+.kontakt-feld input:focus-visible,
+.kontakt-feld select:focus-visible,
+.kontakt-feld textarea:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+ 
+.kontakt-feld select:invalid {
+  color: var(--muted);
+}
+
+.kontakt-feld select option {
+  color: var(--text);
+}
+
+/* Vorname und Nachname nebeneinander */
+.kontakt-zeile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+ 
+.kontakt-feld--schmal {
+  max-width: calc(50% - 10px);
+}
+ 
+/* Datenschutzhinweis */
+.kontakt-hinweis {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+ 
+.kontakt-hinweis a {
+  color: var(--text);
+  text-decoration: underline;
+}
+ 
+.kontakt-hinweis a:hover {
+  color: var(--orange-hover);
+}
+ 
+.kontakt-formular .detail-button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+ 
+/* Bestätigung nach dem Absenden (wie in .bestaetigung-bereich in Buchung) */
+.kontakt-bestaetigung .detail-button {
+  margin-top: 24px;
+}
+ 
+/* ---------- Kleine Bildschirme ---------- */
+ 
+@media (max-width: 650px) {
+  /* Vorname und Nachname untereinander */
+  .kontakt-zeile {
+    grid-template-columns: 1fr;
+  }
+ 
+  .kontakt-feld--schmal {
+    max-width: none;
+  }
+}
+
+
+
+/* ====================================== */
+/* IMPRESSUMSSEITE                        */
+/* ====================================== */
+
+.impressum-main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+}
+
+.impressum-main h1 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.impressum-einleitung {
+    margin: 0 0 36px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.impressum-abschnitt {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.impressum-abschnitt:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.impressum-abschnitt h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--text);
+}
+
+.impressum-abschnitt p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.impressum-kontaktlink {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.impressum-kontaktlink:hover {
+    color: var(--orange-hover);
+    text-decoration: underline;
+}
+
+.site-footer a[aria-current="page"] {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+/* Smartphone */
+@media (max-width: 650px) {
+
+    .impressum-main {
+        padding: 28px 20px 40px;
+    }
+
+    .impressum-main h1 {
+        font-size: 28px;
+    }
+
+    .impressum-abschnitt h2 {
+        font-size: 18px;
+    }
+
+    .impressum-abschnitt p {
+        font-size: 14px;
+    }
+}
+
+/* Bundesland und Kategorie: auf großen Bildschirmen nebeneinander. */
+.event-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.event-filter .region-filter {
+  flex: 1 1 240px;
+  width: auto;
+  max-width: 360px;
+  min-width: 0;
+}
+
+.event-filter select:disabled {
+  cursor: wait;
+  color: var(--muted);
+}
+
+.hero .filter-message {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.detail-status {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+/* Auf kleinen Bildschirmen stehen die Filter untereinander. */
+@media (max-width: 650px) {
+  .event-filter {
+    flex-direction: column;
+  }
+
+  .event-filter .region-filter {
+    flex-basis: auto;
+    width: 100%;
+    max-width: none;
+  }
+}

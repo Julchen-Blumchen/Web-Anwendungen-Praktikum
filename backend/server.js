@@ -17,7 +17,6 @@ const {
 
 const registriereServices =
   require("./services");
-const { clear } = require("node:console");
 
 function starteServer() {
   // Prüfen, ob die vorhandene Datenbankdatei existiert.
