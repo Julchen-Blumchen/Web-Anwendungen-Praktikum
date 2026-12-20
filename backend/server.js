@@ -1,6 +1,7 @@
 
 const fs = require("node:fs");
 const express = require("express");
+const Database = require("better-sqlite3");
 
 const {
   PORT,
@@ -35,7 +36,11 @@ function starteServer() {
   const app = express();
 
   app.disable("x-powered-by");
-
+  //Datenbank öffnen und für alle Services verfügbar machen.
+  console.log("Datenbank verbinden");
+  app.locals.dbConnection = new Database(DATENBANK_PFAD, {verbose: console.log});
+  app.locals.dbConnection.pragma("foreign_keys = ON");
+  
   // Eingehende Anfragen protokollieren.
   app.use((req, res, next) => {
     console.log(

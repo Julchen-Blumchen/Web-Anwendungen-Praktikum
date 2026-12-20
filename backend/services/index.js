@@ -2,68 +2,41 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-// Erwartete Service-Dateien von Julia.
+// Service-Dateien
 // Namen bei der gemeinsamen Integration abgleichen.
 const serviceDateien = [
-  "eventsService.js",
-  "kategorieService.js",
-  "bundeslaenderService.js",
-  "orteService.js",
-  "kundenService.js",
-  "buchungenService.js",
-  "kontaktanfragenService.js"
+  "events.js",
+  "kategorie.js",
+  "bundeslaender.js",
+  "orte.js",
+  "kunden.js",
+  "buchungen.js",
+  "kontaktanfragen.js"
 ];
 
 module.exports = function registriereServices(app) {
+  var anzahl = 0;
 
-  // Prüfen, ob alle benötigten Dateien vorhanden sind.
-  const fehlend = serviceDateien.filter(datei =>
-    !fs.existsSync(
-      path.join(__dirname, datei)
-    )
-  );
+  for (const datei of serviceDateien){
+    const pfad = path.join(__dirname, datei);
 
-  if (fehlend.length) {
-    throw new Error(
-      "Julias Service-Dateien fehlen: "
-      + fehlend.join(", ")
-      + ". Backend wird nicht gestartet."
-    );
-  }
-
-  // Service-Dateien laden und Exporte überprüfen.
-  const router = serviceDateien.map(datei => {
-    const serviceRouter = require(
-      path.join(__dirname, datei)
-    );
-
-    if (
-      typeof serviceRouter !== "function"
-      || !Array.isArray(serviceRouter.stack)
-      || serviceRouter.stack.length === 0
-    ) {
-      throw new Error(
-        datei
-        + " muss einen eingerichteten Express.Router"
-        + " direkt exportieren."
-      );
+    //noch nicht existierende Services nur melden, aber nicht abbrechen
+    if (!fs.existsSync(pfad)) {
+      console.log("[Backend] Service noch nicht vorhanden: " + datei);
+      continue;
     }
 
-    return {
-      datei,
-      serviceRouter
-    };
-  });
+    const serviceRouter = require(pfad);
 
-  // Router in den Backend-Server einbinden.
-  for (const { datei, serviceRouter } of router) {
+    //prüfen, ob wirklich ein Express Router exportiert wird
+    if (typeof serviceRouter !== "function" || !Array.isArray(serviceRouter.stack)) {
+      throw new Error(datei + " muss einen Express.Router direkt exportieren.");
+    }
+
     app.use("/api", serviceRouter);
-
-    console.log(
-      "[Backend] Service eingebunden:",
-      datei
-    );
+    console.log("[Backend] Service eingebunden: " + datei);
+    anzahl++;
   }
 
-  return router.length;
+  return anzahl;
 };
