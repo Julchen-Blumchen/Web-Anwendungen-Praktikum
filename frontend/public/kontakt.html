@@ -11,6 +11,7 @@
     <title>Kontakt – EventHub</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/kontakt.js"></script>
 </head>
 
 <body>
@@ -50,7 +51,7 @@
                 </p>
 
                 <!-- Kontaktformular -->
-                <form id="kontakt-formular" class="kontakt-formular" action="kontaktanfrage-bestaetigung.html" method="get">
+                <form id="kontakt-formular" class="kontakt-formular" method="post">
 
                     <!-- Anrede -->
                     <div class="kontakt-feld kontakt-feld--schmal">
@@ -89,17 +90,17 @@
 
                     <div class="kontakt-feld">
                         <label for="kontakt-email">E-Mail-Adresse</label>
-                        <input type="email" id="e-mail" name="e-mail" required
+                        <input type="email" id="kontakt-email" name="email" required
                                autocomplete="email"
                                pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"
-                               aria-describedby="e-mail-fehler">
+                               title="Bitte gib eine vollständige E-Mail-Adresse ein.">
                     </div>
 
                     <div class="kontakt-feld">
-                        <label for="kontakt-nachricht">Nachricht</label>
+                        <label for="kontakt-nachricht">Nachricht (max. 2000 Zeichen)</label>
                         <textarea id="kontakt-nachricht"
                                 name="nachricht"
-                                rows="6"
+                                rows="6" maxlength="2000"
                                 placeholder="Deine Nachricht …"
                                 required></textarea>
                     </div>
@@ -112,7 +113,9 @@
                     </p>
 
                     <!-- Absenden -->
-                    <button type="submit" class="detail-button">
+                    <p id="kontakt-status" role="status" aria-live="polite"></p>
+                    <noscript>Bitte aktiviere JavaScript, um eine Anfrage zu senden.</noscript>
+                    <button type="submit" class="detail-button" disabled>
                         Anfrage senden →
                     </button>
 
